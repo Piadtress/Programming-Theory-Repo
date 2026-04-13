@@ -13,6 +13,7 @@ public class MenuManager : MonoBehaviour
 {
     [SerializeField] List<GameObject> targets;
     [SerializeField] float spawnRate = 1.0f;
+    [SerializeField] TMP_Text nameText;
 
     public int lives { get; private set; }
     [SerializeField] TextMeshProUGUI livesText;
@@ -32,6 +33,7 @@ public class MenuManager : MonoBehaviour
         StartCoroutine(SpawnTarget());
         lives = 4;
         UpdateLive();
+        ShowName();
         controls = new InputSystem_Actions();
         controls.Enable();
         controls.Player.Pause.performed += PauseGame;
@@ -71,6 +73,10 @@ public class MenuManager : MonoBehaviour
             GameOver();
         }
         livesText.text = $"Lives: {this.lives}";
+    }
+    void ShowName()
+    {
+        nameText.text = MenuSingleton.Instance.nickName;
     }
     public void RestartGame()
     {
