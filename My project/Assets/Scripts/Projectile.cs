@@ -6,7 +6,12 @@ public class Projectile : MonoBehaviour
     protected Rigidbody rb;
     [Min(0f)]
     [SerializeField]
-    private float MoveSpeed;
+    private float _moveSpeed;
+    public float MoveSpeed;
+    {
+        get => _moveSpeed;
+        protected set => _moveSpeed = Mathf.Max(0, value);
+    }
     Vector3 facing;
     private int xAxisBound = 10;
     private int zAxisBound = -6;
