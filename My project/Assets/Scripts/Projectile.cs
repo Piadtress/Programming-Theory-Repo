@@ -4,6 +4,7 @@ public class Projectile : MonoBehaviour
 {
     [SerializeField]
     protected Rigidbody rb;
+    [Min(0f)]
     [SerializeField]
     private float MoveSpeed;
     Vector3 facing;
